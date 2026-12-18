@@ -31,14 +31,13 @@ body {
   background: var(--bg);
 }
 
-/* Compensació d'àncores per al menú sticky */
 section[id],
 aside[id],
 article[id] {
   scroll-margin-top: 3.75rem;
 }
 
-/* Capçalera */
+
 .site-header {
   background: linear-gradient(135deg, #0f3a7d 0%, #1d4ed8 62%, #2563eb 100%);
   border-bottom: 1px solid var(--accent-dark);
@@ -73,7 +72,6 @@ article[id] {
   max-width: 65ch;
 }
 
-/* Navegació */
 .site-nav {
   position: sticky;
   top: 0;
@@ -110,7 +108,6 @@ article[id] {
   transform: translateY(-1px);
 }
 
-/* Layout principal (main + aside) */
 .layout-grid {
   display: grid;
   grid-template-columns: minmax(0, 2.3fr) minmax(260px, 1fr);
@@ -161,7 +158,6 @@ article[id] {
   color: var(--text);
 }
 
-/* Índex intern i fitxes de personatges */
 .section-intro {
   margin-top: 0;
   color: var(--muted);
@@ -263,7 +259,7 @@ article[id] {
   font-weight: 600;
 }
 
-/* Barra lateral: Fitxa tècnica + Fonts i referències */
+
 .sidebar-stack {
   position: sticky;
   top: 4.5rem;
@@ -324,7 +320,6 @@ article[id] {
   color: var(--text);
 }
 
-/* Peu de pàgina */
 .site-footer {
   border-top: 1px solid var(--border);
   background: var(--surface-alt);
@@ -345,7 +340,6 @@ article[id] {
   }
 }
 
-/* Adaptació responsive */
 @media (max-width: 860px) {
   html {
     scroll-padding-top: 5.5rem;
