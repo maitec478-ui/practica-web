@@ -1,0 +1,375 @@
+:root {
+  --bg: #faf7f0;
+  --surface: #ffffff;
+  --surface-alt: #f2ede2;
+  --text: #132238;
+  --muted: #4b5d73;
+  --accent: #1d4ed8;
+  --accent-dark: #0f3a7d;
+  --accent-soft: rgba(29, 78, 216, 0.1);
+  --border: #d5dfec;
+  --radius: 12px;
+  --max-width: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 3.75rem;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* Compensació d'àncores per al menú sticky */
+section[id],
+aside[id],
+article[id] {
+  scroll-margin-top: 3.75rem;
+}
+
+/* Capçalera */
+.site-header {
+  background: linear-gradient(135deg, #0f3a7d 0%, #1d4ed8 62%, #2563eb 100%);
+  border-bottom: 1px solid var(--accent-dark);
+  padding: 2.5rem 1.25rem;
+  color: #ffffff;
+}
+
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  animation: fadeSlideIn 0.7s ease-out both;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #dbeafe;
+  font-weight: 700;
+}
+
+.site-title {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
+  line-height: 1.15;
+}
+
+.site-subtitle {
+  margin: 0.6rem 0 0;
+  color: #eff6ff;
+  max-width: 65ch;
+}
+
+/* Navegació */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(250, 247, 240, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  max-width: var(--max-width);
+}
+
+.site-nav a {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  color: var(--accent-dark);
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  background: var(--accent-soft);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* Layout principal (main + aside) */
+.layout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(260px, 1fr);
+  gap: 1.5rem;
+  max-width: var(--max-width);
+  margin: 1.75rem auto;
+  padding: 0 1.25rem;
+  align-items: start;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 6px 20px rgba(15, 58, 125, 0.05);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 1.45rem;
+  color: var(--accent-dark);
+}
+
+.intro-copy p:first-child {
+  margin-top: 0;
+}
+
+.intro-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.callout {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+}
+
+/* Índex intern i fitxes de personatges */
+.section-intro {
+  margin-top: 0;
+  color: var(--muted);
+}
+
+.character-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.character-nav a {
+  text-decoration: none;
+  font-size: 0.9rem;
+  color: var(--accent-dark);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.character-nav a:hover,
+.character-nav a:focus-visible {
+  color: #ffffff;
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.character-card {
+  padding: 1.15rem;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.character-card:last-child {
+  margin-bottom: 0;
+}
+
+.character-card:hover {
+  transform: translateX(4px);
+  border-color: rgba(29, 78, 216, 0.45);
+  box-shadow: 0 8px 18px rgba(15, 58, 125, 0.08);
+}
+
+.character-header {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 0.85rem;
+}
+
+.character-media {
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.character-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.3s ease;
+}
+
+.character-card:hover .character-media img {
+  transform: scale(1.04);
+}
+
+.character-media figcaption {
+  padding: 0.3rem 0.5rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: center;
+  background: var(--surface);
+}
+
+.character-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--accent-dark);
+}
+
+.character-meta {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Barra lateral: Fitxa tècnica + Fonts i referències */
+.sidebar-stack {
+  position: sticky;
+  top: 4.5rem;
+}
+
+.tech-section {
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.tech-section h2,
+.sidebar-panel h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  color: var(--accent-dark);
+}
+
+.sidebar-media {
+  margin: 0.75rem 0 0.85rem;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.sidebar-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+
+.sidebar-media figcaption {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: center;
+  background: var(--surface);
+}
+
+.tech-section .ref-list {
+  margin-top: 0.5rem;
+}
+
+.ref-list {
+  padding-left: 1.15rem;
+  margin: 0.75rem 0 0;
+}
+
+.ref-list li {
+  margin-bottom: 0.55rem;
+  color: var(--muted);
+}
+
+.ref-list strong {
+  color: var(--text);
+}
+
+/* Peu de pàgina */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface-alt);
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Adaptació responsive */
+@media (max-width: 860px) {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
+  section[id],
+  aside[id],
+  article[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  .layout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar-stack {
+    position: static;
+  }
+
+  .character-header {
+    grid-template-columns: 1fr;
+  }
+
+  .character-media {
+    max-width: 220px;
+  }
+}
